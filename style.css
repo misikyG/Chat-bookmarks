@@ -12,16 +12,35 @@
     --bm-accent-10: rgba(var(--bookmark-accent-rgb), 0.1);
     --bm-accent-15: rgba(var(--bookmark-accent-rgb), 0.15);
     --bm-accent-20: rgba(var(--bookmark-accent-rgb), 0.2);
-    --bm-accent-30: rgba(var(--bookmark-accent-rgb), 0.3);
-    --bm-accent-40: rgba(var(--bookmark-accent-rgb), 0.4);
-    --bm-accent-60: rgba(var(--bookmark-accent-rgb), 0.6);
     --bm-accent-tint-15: rgba(var(--bookmark-accent-rgb), 0.15);
-    --bm-accent-border-20: rgba(var(--bookmark-accent-rgb), 0.2);
     --bm-em-30: rgba(126, 126, 126, 0.3);
     --bm-border-30: rgba(126, 126, 126, 0.3);
     --bm-border-50: rgba(126, 126, 126, 0.5);
-    --bm-tint-50: rgba(126, 126, 126, 0.15);
-    --bm-tint-60: rgba(126, 126, 126, 0.18);
+
+    /* 字級：大標題、區塊標題、主要說明、次要說明 */
+    --bm-fs-title: calc(var(--mainFontSize, 15px) * 1.15);
+    --bm-fs-section: calc(var(--mainFontSize, 15px) * 0.9);
+    --bm-fs-body: calc(var(--mainFontSize, 15px) * 0.85);
+    --bm-fs-note: calc(var(--mainFontSize, 15px) * 0.8);
+
+    --bm-text: var(--SmartThemeBodyColor);
+    --bm-text-muted: var(--SmartThemeEmColor);
+    --bm-on-accent: #171717;
+    --bm-danger: #e74c3c;
+    --bm-danger-bg: rgba(231, 76, 60, 0.12);
+
+    --bm-control-height: 32px;
+    --bm-compact-height: 26px;
+    --bm-radius-control: 6px;
+    --bm-radius-box: 8px;
+    --bm-radius-pill: 999px;
+}
+
+@media (pointer: coarse) {
+    :root {
+        --bm-control-height: 44px;
+        --bm-compact-height: 44px;
+    }
 }
 
 @supports (background: color-mix(in srgb, red 50%, transparent)) {
@@ -29,49 +48,28 @@
         --bm-accent-10: color-mix(in srgb, var(--bookmark-accent-color) 10%, transparent);
         --bm-accent-15: color-mix(in srgb, var(--bookmark-accent-color) 15%, transparent);
         --bm-accent-20: color-mix(in srgb, var(--bookmark-accent-color) 20%, transparent);
-        --bm-accent-30: color-mix(in srgb, var(--bookmark-accent-color) 30%, transparent);
-        --bm-accent-40: color-mix(in srgb, var(--bookmark-accent-color) 40%, transparent);
-        --bm-accent-60: color-mix(in srgb, var(--bookmark-accent-color) 60%, transparent);
         --bm-accent-tint-15: color-mix(in srgb, var(--bookmark-accent-color) 15%, var(--SmartThemeBlurTintColor));
-        --bm-accent-border-20: color-mix(in srgb, var(--bookmark-accent-color) 20%, var(--SmartThemeBorderColor));
         --bm-em-30: color-mix(in srgb, var(--SmartThemeEmColor) 30%, transparent);
         --bm-border-30: color-mix(in srgb, var(--SmartThemeBorderColor) 30%, transparent);
         --bm-border-50: color-mix(in srgb, var(--SmartThemeBorderColor) 50%, transparent);
-        --bm-tint-50: color-mix(in srgb, var(--SmartThemeBlurTintColor) 50%, transparent);
-        --bm-tint-60: color-mix(in srgb, var(--SmartThemeBlurTintColor) 60%, transparent);
+        --bm-text-muted: color-mix(in srgb, var(--SmartThemeBodyColor) 70%, transparent);
     }
 }
 
 /* ===== 通用 Scrollbar 樣式 (使用官方設定) ===== */
-.bookmarks-content::-webkit-scrollbar,
-.bookmarks-tabs-scrollable::-webkit-scrollbar,
-.bookmark-preview-messages::-webkit-scrollbar,
-.quick-preview-text::-webkit-scrollbar,
-.add-chat-tab-list::-webkit-scrollbar {
+:is(.bookmarks-content, .bookmarks-tabs-scrollable, .bookmark-preview-messages, .quick-preview-text, .add-chat-tab-list)::-webkit-scrollbar {
     width: 0.7rem;
 }
 
-.bookmarks-content::-webkit-scrollbar-track,
-.bookmarks-tabs-scrollable::-webkit-scrollbar-track,
-.bookmark-preview-messages::-webkit-scrollbar-track,
-.quick-preview-text::-webkit-scrollbar-track,
-.add-chat-tab-list::-webkit-scrollbar-track {
+:is(.bookmarks-content, .bookmarks-tabs-scrollable, .bookmark-preview-messages, .quick-preview-text, .add-chat-tab-list)::-webkit-scrollbar-track {
     cursor: default;
 }
 
-.bookmarks-content::-webkit-scrollbar-track:hover,
-.bookmarks-tabs-scrollable::-webkit-scrollbar-track:hover,
-.bookmark-preview-messages::-webkit-scrollbar-track:hover,
-.quick-preview-text::-webkit-scrollbar-track:hover,
-.add-chat-tab-list::-webkit-scrollbar-track:hover {
+:is(.bookmarks-content, .bookmarks-tabs-scrollable, .bookmark-preview-messages, .quick-preview-text, .add-chat-tab-list)::-webkit-scrollbar-track:hover {
     background-color: rgba(126, 126, 126, 0.2);
 }
 
-.bookmarks-content::-webkit-scrollbar-thumb,
-.bookmarks-tabs-scrollable::-webkit-scrollbar-thumb,
-.bookmark-preview-messages::-webkit-scrollbar-thumb,
-.quick-preview-text::-webkit-scrollbar-thumb,
-.add-chat-tab-list::-webkit-scrollbar-thumb {
+:is(.bookmarks-content, .bookmarks-tabs-scrollable, .bookmark-preview-messages, .quick-preview-text, .add-chat-tab-list)::-webkit-scrollbar-thumb {
     background-color: var(--grey7070a, rgba(175, 175, 175, 0.7));
     box-shadow: inset 0 0 0 1px var(--black50a, rgba(0, 0, 0, 0.5));
     border-radius: 10px;
@@ -81,11 +79,7 @@
     cursor: grab;
 }
 
-.bookmarks-content::-webkit-scrollbar-thumb:active,
-.bookmarks-tabs-scrollable::-webkit-scrollbar-thumb:active,
-.bookmark-preview-messages::-webkit-scrollbar-thumb:active,
-.quick-preview-text::-webkit-scrollbar-thumb:active,
-.add-chat-tab-list::-webkit-scrollbar-thumb:active {
+:is(.bookmarks-content, .bookmarks-tabs-scrollable, .bookmark-preview-messages, .quick-preview-text, .add-chat-tab-list)::-webkit-scrollbar-thumb:active {
     cursor: grabbing;
 }
 
@@ -103,7 +97,7 @@
 /* ===== 書籤星號按鈕 ===== */
 .chat-bookmark-star {
     cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease, color 0.2s ease;
+    transition: opacity 0.2s ease, color 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -172,22 +166,15 @@
 
 .chat-bookmark-star:hover {
     opacity: 1 !important;
-    transform: scale(1.1);
-    filter: drop-shadow(0 0 4px var(--SmartThemeBodyColor));
 }
 
 .chat-bookmark-star.bookmarked {
     opacity: 1 !important;
     color: var(--bookmark-accent-color);
-    animation: bookmark-pulse 0.3s ease;
 }
 
 .chat-bookmark-star.bookmarked .bookmark-icon-svg svg path {
     fill: var(--bookmark-accent-color);
-}
-
-.chat-bookmark-star.bookmarked:hover {
-    filter: drop-shadow(0 0 6px var(--bm-accent-60));
 }
 
 /* 防止點擊時出現任何閃爍效果 */
@@ -260,10 +247,17 @@
     overflow: hidden;
 }
 
+/* 彈窗本體預設置中，擴充內容一律靠左 */
+:is(.bookmarks-panel, .bookmark-preview-container, .quick-preview-container, .add-chat-tab-popup, .bookmark-regex-editor, .bookmark-restore) {
+    text-align: left;
+}
+
 .bookmarks-panel-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--SmartThemeBorderColor);
     margin-bottom: 10px;
@@ -274,6 +268,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    font-size: var(--bm-fs-title);
+    color: var(--bm-text);
 }
 
 .bookmarks-panel-header .header-icon {
@@ -290,76 +286,196 @@
     height: 100%;
 }
 
-.bookmarks-settings-btn,
-.bookmarks-tags-btn,
-.bookmarks-regex-btn,
-.bookmarks-quick-action-btn,
-.bookmarks-search-btn,
-.bookmarks-cache-btn {
-    padding: 7px 10px;
-    min-width: auto;
-    font-size: 1em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* ===== 按鈕：一般、主要、危險、選取 ===== */
+/* 本體的 .menu_button 帶有灰階濾鏡與上下外距，會洗淡重點色並造成錯位 */
+.bookmarks-panel .menu_button {
+    height: var(--bm-control-height);
+    min-width: var(--bm-control-height);
+    margin: 0;
+    padding: 0 10px;
+    box-sizing: border-box;
+    gap: 6px;
+    border-radius: var(--bm-radius-control);
+    font-size: var(--bm-fs-body);
+    white-space: nowrap;
+    filter: none;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.bookmarks-settings-btn.active,
-.bookmarks-tags-btn.active,
-.bookmarks-regex-btn.active,
-.bookmarks-quick-action-btn.active,
-.bookmarks-search-btn.active,
-.bookmarks-cache-btn.active {
-    background-color: var(--bookmark-accent-color);
-    color: var(--SmartThemeBlurTintColor);
+.bookmarks-panel .menu_button:is(.bookmark-regex-add-btn, .bookmark-regex-delete-btn, .cache-clear-all-btn, .cache-restore-btn, .cache-delete-btn) {
+    height: var(--bm-compact-height);
+    min-width: var(--bm-compact-height);
+    padding: 0 8px;
+}
+
+.bookmarks-panel .menu_button > :is(svg, i) {
+    flex-shrink: 0;
+}
+
+/* 純圖示按鈕 */
+.bookmarks-panel :is(.bookmarks-header-buttons .menu_button, .menu_button.bookmark-sort-btn, .menu_button.tag-add-btn, .menu_button.tag-edit-btn, .menu_button.tag-delete-btn, .menu_button.bookmark-jump, .menu_button.bookmark-delete) {
+    font-size: var(--mainFontSize, 15px);
+}
+
+/* 以下狀態樣式的權重需不低於本體的 .menu_button:hover / .active */
+.popup.bookmark-popup .menu_button:is(.bookmark-quick-bookmark-btn, .tag-add-btn, .cache-restore-btn) {
+    color: var(--bookmark-accent-color);
     border-color: var(--bookmark-accent-color);
 }
 
-.bookmarks-settings-btn.active i,
-.bookmarks-tags-btn.active i,
-.bookmarks-regex-btn.active i,
-.bookmarks-quick-action-btn.active svg,
-.bookmarks-search-btn.active i,
-.bookmarks-cache-btn.active svg {
-    color: var(--SmartThemeBlurTintColor);
+.popup.bookmark-popup .menu_button:is(.bookmark-quick-bookmark-btn, .tag-add-btn, .cache-restore-btn):hover,
+.popup.bookmark-popup .menu_button:is(.active, .editing) {
+    background-color: var(--bookmark-accent-color);
+    border-color: var(--bookmark-accent-color);
+    color: var(--bm-on-accent);
 }
 
-.bookmarks-settings-btn i,
-.bookmarks-tags-btn i,
-.bookmarks-regex-btn i,
-.bookmarks-quick-action-btn svg,
-.bookmarks-search-btn i,
-.bookmarks-cache-btn svg {
+.popup.bookmark-popup .menu_button:is(.bookmark-delete, .tag-delete-btn, .cache-delete-btn, .cache-clear-all-btn, .bookmark-regex-delete-btn):hover {
+    background-color: var(--bm-danger-bg);
+    border-color: var(--bm-danger);
+    color: var(--bm-danger);
+}
+
+.bookmarks-header-buttons .menu_button i,
+.bookmarks-header-buttons .menu_button svg {
     font-size: 1.1em;
     width: 1.1em;
     height: 1.1em;
 }
 
-/* ===== 快速跳轉區域 ===== */
-.bookmarks-quick-action {
+/* ===== 面板共用樣式 ===== */
+.bookmarks-quick-action,
+.bookmarks-settings-panel,
+.bookmarks-tags-panel,
+.bookmarks-search-panel,
+.bookmarks-regex-panel,
+.bookmarks-cache-panel {
     background: var(--SmartThemeBlurTintColor);
-    border-radius: 8px;
+    border-radius: var(--bm-radius-box);
     padding: 12px 15px;
     margin-bottom: 10px;
     border: 1px solid var(--SmartThemeBorderColor);
 }
 
-/* 快速操作區域標題（比照標籤管理樣式） */
-.bookmarks-quick-action .quick-action-title {
+.quick-action-title,
+.settings-panel-title,
+.tags-panel-title,
+.search-panel-title,
+.regex-panel-title,
+.cache-panel-title {
     font-weight: 600;
-    margin-bottom: 8px;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.9em;
+    min-height: 26px;
+    color: var(--bm-text);
+    font-size: var(--bm-fs-section);
 }
 
-.bookmarks-quick-action .quick-action-title i {
+.quick-action-title,
+.settings-panel-title,
+.tags-panel-title,
+.search-panel-header,
+.regex-panel-header,
+.cache-panel-header {
+    margin-bottom: 8px;
+}
+
+:is(.quick-action-title, .settings-panel-title, .tags-panel-title, .search-panel-title, .regex-panel-title, .cache-panel-title) > :is(i, svg) {
+    color: var(--bookmark-accent-color);
+    flex-shrink: 0;
+}
+
+/* ===== 表單控制項共用樣式 ===== */
+.bookmarks-quick-action input[type="number"],
+.bookmarks-settings-panel input[type="number"],
+.bookmarks-settings-panel select,
+.tag-name-input,
+.tag-manage-select,
+.tag-edit-name-input,
+.tag-scope-select,
+.tag-manage-scope-select,
+.bookmark-name-input,
+.bookmark-search-input,
+.bookmark-restore-select {
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: var(--bm-radius-control);
+    background-color: var(--SmartThemeBlurTintColor);
+    color: var(--bm-text);
+    height: var(--bm-control-height);
+    font-size: var(--bm-fs-body);
+    box-sizing: border-box;
+}
+
+:is(.bookmarks-panel, .bookmark-restore) select {
+    padding-right: 22px;
+}
+
+.bookmarks-quick-action input::placeholder,
+.tag-name-input::placeholder,
+.tag-edit-name-input::placeholder,
+.bookmark-search-input::placeholder,
+.bookmark-name-input::placeholder,
+.bookmark-regex-editor input::placeholder,
+.bookmark-regex-editor textarea::placeholder {
+    color: var(--bm-text-muted);
+    opacity: 1;
+}
+
+.bookmarks-quick-action input[type="number"]:focus,
+.bookmarks-settings-panel input[type="number"]:focus,
+.bookmarks-settings-panel select:focus,
+.tag-name-input:focus,
+.tag-manage-select:focus,
+.tag-edit-name-input:focus,
+.tag-scope-select:focus,
+.tag-manage-scope-select:focus,
+.bookmark-name-input:focus,
+.bookmark-search-input:focus,
+.bookmark-restore-select:focus,
+.bookmark-regex-editor input:focus,
+.bookmark-regex-editor textarea:focus {
+    outline: none;
+    border-color: var(--bookmark-accent-color);
+}
+
+/* ===== 圓形小按鈕 ===== */
+.bookmark-edit-name-btn,
+.bookmark-confirm-name-btn,
+.bookmark-search-clear-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--bm-text-muted);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--bm-text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.bookmark-edit-name-btn:hover,
+.bookmark-confirm-name-btn:hover,
+.bookmark-search-clear-btn:hover {
+    border-color: var(--bookmark-accent-color);
     color: var(--bookmark-accent-color);
 }
 
+.bookmark-edit-name-btn svg,
+.bookmark-confirm-name-btn svg,
+.bookmark-search-clear-btn svg {
+    width: 10px;
+    height: 10px;
+}
+
+/* ===== 快速跳轉區域 ===== */
 .bookmarks-quick-action .quick-action-row {
     display: flex;
     align-items: center;
@@ -372,31 +488,13 @@
     align-items: center;
     gap: 6px;
     white-space: nowrap;
-    color: var(--SmartThemeBodyColor);
-    font-weight: 500;
-    font-size: 0.85em;
-}
-
-.bookmarks-quick-action label i {
-    color: var(--bookmark-accent-color);
+    color: var(--bm-text);
+    font-size: var(--bm-fs-body);
 }
 
 .bookmarks-quick-action input[type="number"] {
     flex: 1;
     min-width: 120px;
-    padding: 6px 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    height: 32px;
-    box-sizing: border-box;
-}
-
-.bookmarks-quick-action input[type="number"]::placeholder {
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.6;
-    font-size: 0.85em;
 }
 
 .bookmarks-quick-action .quick-action-buttons {
@@ -405,36 +503,9 @@
     flex-shrink: 0;
 }
 
-.bookmarks-quick-action .menu_button {
-    padding: 6px 12px;
-    height: 32px;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
 /* 桌面版隱藏按鈕文字，只顯示圖示 */
 .bookmarks-quick-action .menu_button > span:not(.bookmark-quick-icon) {
     display: none;
-}
-
-.bookmarks-quick-action .bookmark-quick-jump-btn {
-    background: var(--SmartThemeBorderColor);
-}
-
-.bookmarks-quick-action .bookmark-quick-jump-btn:hover {
-    background: var(--bm-em-30);
-}
-
-.bookmarks-quick-action .bookmark-quick-bookmark-btn {
-    background: var(--bm-accent-border-20);
-    color: var(--bookmark-accent-color);
-}
-
-.bookmarks-quick-action .bookmark-quick-bookmark-btn:hover {
-    background: var(--bookmark-accent-color);
-    color: white;
 }
 
 .bookmarks-quick-action .bookmark-quick-icon {
@@ -451,29 +522,6 @@
 }
 
 /* ===== 設定面板 ===== */
-.bookmarks-settings-panel {
-    background: var(--SmartThemeBlurTintColor);
-    border-radius: 8px;
-    padding: 12px 15px;
-    margin-bottom: 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-}
-
-/* 設定面板標題（比照標籤管理樣式） */
-.bookmarks-settings-panel .settings-panel-title {
-    font-weight: 600;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.9em;
-}
-
-.bookmarks-settings-panel .settings-panel-title i {
-    color: var(--bookmark-accent-color);
-}
-
 .bookmarks-settings-panel .settings-row {
     display: flex;
     flex-wrap: wrap;
@@ -485,53 +533,20 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    line-height: 32px;
-    font-size: 0.85em;
+    min-height: var(--bm-control-height);
+    color: var(--bm-text);
+    font-size: var(--bm-fs-body);
 }
 
 .bookmarks-settings-panel label span {
     white-space: nowrap;
 }
 
-.bookmarks-settings-panel input[type="color"] {
-    width: 40px;
-    height: 32px;
-    padding: 0;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    cursor: pointer;
-}
-
 .bookmarks-settings-panel input[type="number"] {
     width: 60px;
-    padding: 6px 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    height: 32px;
-    box-sizing: border-box;
 }
 
-.bookmarks-settings-panel select {
-    padding: 6px 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    height: 32px;
-    box-sizing: border-box;
-    margin-top: 3px;
-}
-
-.bookmarks-settings-panel .bookmark-reset-defaults-btn {
-    padding: 6px 10px;
-    height: 32px;
-    font-size: 0.85em;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
+.bookmarks-settings-panel .menu_button.bookmark-reset-defaults-btn {
     margin-left: auto;
 }
 
@@ -547,43 +562,12 @@
     gap: 4px;
 }
 
-.bookmark-sort-btn {
-    padding: 6px 8px;
-    height: 32px;
-    display: flex;
-    align-items: center;
+.bookmarks-panel .menu_button.bookmark-sort-btn {
     gap: 2px;
-    opacity: 0.6;
-    transition: all 0.2s ease;
-}
-
-.bookmark-sort-btn:hover {
-    opacity: 1;
-}
-
-.bookmark-sort-btn.active {
-    opacity: 1;
-    background: var(--bookmark-accent-color);
-    color: white;
 }
 
 .bookmark-sort-btn svg {
     flex-shrink: 0;
-}
-
-/* ===== 快速預覽按鈕 ===== */
-.bookmark-quick-preview-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.bookmark-quick-preview-btn svg {
-    opacity: 0.8;
-}
-
-.bookmark-quick-preview-btn:hover svg {
-    opacity: 1;
 }
 
 /* ===== 快速預覽彈窗 ===== */
@@ -601,29 +585,33 @@
     border-bottom: 1px solid var(--SmartThemeBorderColor);
 }
 
-.quick-preview-sender {
+/* ===== 寄件者名稱：書籤卡片、訊息預覽、快速預覽共用 ===== */
+.quick-preview-sender,
+.preview-sender,
+.bookmark-item-sender {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-weight: bold;
-    font-size: 1.1em;
+    font-size: var(--bm-fs-section);
+    color: var(--bm-text);
 }
 
-.quick-preview-sender.user-sender {
-    color: var(--SmartThemeQuoteColor);
-}
-
-.quick-preview-sender.char-sender {
-    color: var(--bookmark-accent-color);
+.quick-preview-sender svg,
+.preview-sender svg {
+    flex-shrink: 0;
+    color: var(--bm-text-muted);
 }
 
 .quick-preview-meta {
-    font-size: 0.85em;
-    opacity: 0.5;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
 }
 
 .quick-preview-text {
     font-size: 1em;
     line-height: 1.7;
     word-break: break-word;
-    white-space: pre-wrap;
     max-height: 60vh;
     overflow-y: auto;
     padding-right: 5px;
@@ -671,24 +659,23 @@
     padding: 8px 12px;
     background: transparent;
     border: none;
-    border-radius: 6px 6px 0 0;
+    border-radius: var(--bm-radius-control) var(--bm-radius-control) 0 0;
     cursor: pointer;
     white-space: nowrap;
-    color: var(--SmartThemeBodyColor);
-    opacity: 0.7;
+    color: var(--bm-text-muted);
     transition: all 0.2s ease;
-    font-size: 0.9em;
+    font-size: var(--bm-fs-section);
     max-width: 180px;
+    min-height: var(--bm-control-height);
     flex-shrink: 0;
 }
 
 .bookmark-tab:hover {
-    opacity: 1;
+    color: var(--bm-text);
     background: var(--bm-em-30);
 }
 
 .bookmark-tab.active {
-    opacity: 1;
     background: var(--SmartThemeBorderColor);
     color: var(--bookmark-accent-color);
 }
@@ -709,7 +696,7 @@
     min-height: 18px;
     flex-shrink: 0;
     border-radius: 50%;
-    opacity: 0.5;
+    color: var(--bm-text-muted);
     transition: all 0.2s ease;
     box-sizing: border-box;
     aspect-ratio: 1 / 1;
@@ -724,9 +711,8 @@
 }
 
 .bookmark-tab .tab-close:hover {
-    opacity: 1;
-    background: var(--SmartThemeQuoteColor);
-    color: var(--SmartThemeBlurTintColor);
+    background: var(--bm-danger-bg);
+    color: var(--bm-danger);
 }
 
 .bookmark-tab.current-chat-tab .tab-close {
@@ -737,15 +723,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: var(--bm-compact-height);
+    height: var(--bm-compact-height);
     padding: 0;
     background: var(--bm-accent-tint-15);
     border: 1px dashed var(--bookmark-accent-color);
-    border-radius: 6px;
+    border-radius: var(--bm-radius-control);
     cursor: pointer;
     color: var(--bookmark-accent-color);
-    opacity: 0.85;
     transition: all 0.2s ease;
     flex-shrink: 0;
     position: absolute;
@@ -758,11 +743,9 @@
 }
 
 .bookmark-tab-add:hover {
-    opacity: 1;
     background: var(--bookmark-accent-color);
     border-style: solid;
-    color: white;
-    transform: translateY(calc(-50% - 2px)) scale(1.05);
+    color: var(--bm-on-accent);
 }
 
 .bookmarks-tab-content {
@@ -789,6 +772,12 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    font-size: var(--bm-fs-title);
+    color: var(--bm-text);
+}
+
+.add-chat-tab-popup h4 i {
+    color: var(--bookmark-accent-color);
 }
 
 .add-chat-tab-list {
@@ -806,7 +795,7 @@
     padding: 10px 12px;
     background: var(--SmartThemeBlurTintColor);
     border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
+    border-radius: var(--bm-radius-box);
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -828,7 +817,7 @@
 }
 
 .add-chat-tab-item .chat-icon {
-    color: var(--SmartThemeQuoteColor);
+    color: var(--bm-text-muted);
     flex-shrink: 0;
 }
 
@@ -837,30 +826,15 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-weight: 500;
+    color: var(--bm-text);
+    font-size: var(--bm-fs-body);
 }
 
-.add-chat-tab-item .chat-bookmark-count {
-    font-size: 0.85em;
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.8;
-    flex-shrink: 0;
-}
-
+.add-chat-tab-item .chat-bookmark-count,
 .add-chat-tab-item .chat-no-bookmark {
-    font-size: 0.85em;
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.5;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
     flex-shrink: 0;
-    font-style: italic;
-}
-
-.add-chat-tab-item.no-bookmarks {
-    opacity: 0.7;
-}
-
-.add-chat-tab-item.no-bookmarks:hover {
-    opacity: 1;
 }
 
 .add-chat-tab-item .chat-added-icon {
@@ -872,7 +846,6 @@
     background: var(--bm-accent-tint-15);
     border-color: var(--bookmark-accent-color);
     cursor: default;
-    opacity: 0.9;
 }
 
 .add-chat-tab-item.current-chat-hint:hover {
@@ -885,11 +858,11 @@
 }
 
 .add-chat-tab-item .current-chat-label {
-    font-size: 0.8em;
+    font-size: var(--bm-fs-note);
     color: var(--bookmark-accent-color);
     background: var(--bm-accent-20);
     padding: 2px 8px;
-    border-radius: 10px;
+    border-radius: var(--bm-radius-pill);
     flex-shrink: 0;
 }
 
@@ -900,16 +873,17 @@
     gap: 10px;
     text-align: center;
     padding: 30px 20px;
-    opacity: 0.6;
+    color: var(--bm-text-muted);
 }
 
 .no-available-chats i {
     font-size: 2em;
-    opacity: 0.5;
 }
 
 .no-available-chats p {
     margin: 0;
+    color: var(--bm-text);
+    font-size: var(--bm-fs-body);
 }
 
 /* ===== 書籤內容區域 ===== */
@@ -939,7 +913,7 @@
     justify-content: center;
     padding: 40px 20px;
     text-align: center;
-    color: var(--SmartThemeQuoteColor);
+    color: var(--bm-text-muted);
 }
 
 .bookmark-empty .bookmark-empty-icon {
@@ -976,11 +950,13 @@
 
 .bookmark-empty p {
     margin: 5px 0;
+    color: var(--bm-text);
+    font-size: var(--bm-fs-body);
 }
 
 .bookmark-empty .bookmark-hint {
-    font-size: 0.9em;
-    opacity: 0.7;
+    color: var(--bm-text-muted);
+    font-size: var(--bm-fs-note);
 }
 
 /* ===== 書籤清單 ===== */
@@ -998,10 +974,10 @@
     gap: 10px;
     padding: 10px;
     background-color: var(--SmartThemeBlurTintColor);
-    border-radius: 8px;
+    border-radius: var(--bm-radius-box);
     cursor: pointer;
     transition: all 0.2s ease;
-    border: 1px solid transparent;
+    border: 1px solid var(--SmartThemeBorderColor);
 }
 
 .bookmark-item:hover {
@@ -1021,8 +997,10 @@
     margin-top: -4px;
 }
 
-.bookmark-item-icon i {
-    font-size: 14px;
+.bookmark-item-icon svg {
+    width: 14px;
+    height: 14px;
+    color: var(--bm-text);
 }
 
 .bookmark-item-header {
@@ -1034,13 +1012,12 @@
 }
 
 .bookmark-item-sender {
-    font-weight: bold;
     flex-shrink: 0;
 }
 
 .bookmark-item-chat-name {
-    font-size: 0.8em;
-    opacity: 0.8;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1054,8 +1031,8 @@
 }
 
 .bookmark-item-text {
-    font-size: 0.9em;
-    color: var(--SmartThemeQuoteColor);
+    font-size: var(--bm-fs-section);
+    color: var(--bm-text);
     display: -webkit-box;
     -webkit-line-clamp: var(--bookmark-preview-line-clamp, 15);
     line-clamp: var(--bookmark-preview-line-clamp, 15);
@@ -1071,29 +1048,14 @@
 }
 
 .bookmark-item-meta {
-    font-size: 0.8em;
-    opacity: 0.6;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
 }
 
 .bookmark-item-actions {
     display: flex;
     gap: 5px;
     flex-shrink: 0;
-}
-
-.bookmark-item-actions .menu_button {
-    padding: 5px 8px;
-    min-width: auto;
-}
-
-.bookmark-item-actions .bookmark-delete {
-    color: var(--bookmark-accent-color);
-    transition: all 0.2s ease;
-}
-
-.bookmark-item-actions .bookmark-delete:hover {
-    background-color: var(--bookmark-accent-color);
-    color: white;
 }
 
 .bookmark-item-actions .bookmark-delete .bookmark-delete-icon {
@@ -1130,7 +1092,8 @@
 
 .bookmark-preview-header .preview-title {
     font-weight: bold;
-    font-size: 1.1em;
+    font-size: var(--bm-fs-title);
+    color: var(--bm-text);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1138,11 +1101,12 @@
 
 .bookmark-preview-header .preview-title svg {
     flex-shrink: 0;
+    color: var(--bookmark-accent-color);
 }
 
 .bookmark-preview-header .preview-chat-name {
-    font-size: 0.9em;
-    opacity: 0.7;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
 }
 
 /* ===== 預覽主體容器 ===== */
@@ -1163,16 +1127,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: var(--bm-control-height);
+    height: var(--bm-control-height);
     padding: 0;
     cursor: pointer;
-    color: var(--SmartThemeQuoteColor);
+    color: var(--bm-text-muted);
     transition: all 0.2s ease;
     border-radius: 50%;
-    border: 1.5px solid var(--SmartThemeBorderColor);
-    background: transparent;
-    opacity: 0.55;
+    border: 1px solid var(--SmartThemeBorderColor);
+    background: var(--SmartThemeBlurTintColor);
 }
 
 .bookmark-preview-load-more.load-more-up {
@@ -1184,9 +1147,8 @@
 }
 
 .bookmark-preview-load-more:hover {
-    background: var(--bm-tint-50);
-    color: var(--SmartThemeBodyColor);
-    opacity: 1;
+    border-color: var(--bookmark-accent-color);
+    color: var(--bm-text);
 }
 
 .bookmark-preview-load-more.hidden {
@@ -1194,7 +1156,6 @@
 }
 
 .bookmark-preview-load-more svg {
-    opacity: 0.85;
     width: 14px;
     height: 14px;
 }
@@ -1210,10 +1171,19 @@
     text-align: left;
 }
 
+/* 讓出「載入更多」按鈕的位置，避免蓋住訊息 */
+.bookmark-preview-body:has(.load-more-up:not(.hidden)) .bookmark-preview-messages {
+    padding-top: calc(var(--bm-control-height) + 12px);
+}
+
+.bookmark-preview-body:has(.load-more-down:not(.hidden)) .bookmark-preview-messages {
+    padding-bottom: calc(var(--bm-control-height) + 12px);
+}
+
 /* ===== 預覽訊息樣式 ===== */
 .bookmark-preview-message {
     padding: 15px 20px;
-    border-radius: 10px;
+    border-radius: var(--bm-radius-box);
     background-color: var(--SmartThemeBlurTintColor);
     border: 1px solid var(--SmartThemeBorderColor);
     width: 100%;
@@ -1228,7 +1198,6 @@
 .bookmark-preview-message.target-message {
     border: 2px solid var(--bookmark-accent-color);
     background-color: var(--bm-accent-10);
-    box-shadow: 0 0 10px var(--bm-accent-30);
 }
 
 .preview-message-header {
@@ -1240,193 +1209,124 @@
     border-bottom: 1px solid var(--SmartThemeBorderColor);
 }
 
-.preview-sender {
-    font-weight: bold;
-    font-size: 0.95em;
-}
-
-.preview-sender.user-sender {
-    color: var(--SmartThemeQuoteColor);
-}
-
-.preview-sender.char-sender {
-    color: var(--bookmark-accent-color);
-}
-
 .preview-msg-id {
-    font-size: 0.8em;
-    opacity: 0.5;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
 }
 
 .preview-text {
     font-size: 1em;
     line-height: 1.7;
     word-break: break-word;
-    white-space: pre-wrap;
     text-align: left;
 }
 
 /* ===== 預覽文字共用樣式 (.preview-text 和 .quick-preview-text) ===== */
-.preview-text .action-text,
-.quick-preview-text .action-text {
+:is(.preview-text, .quick-preview-text) em {
     color: var(--SmartThemeEmColor);
-    font-style: italic;
 }
 
-.preview-text .dialogue-text,
-.quick-preview-text .dialogue-text {
+:is(.preview-text, .quick-preview-text, .bookmark-item-text) .dialogue-text {
     color: var(--SmartThemeQuoteColor);
 }
 
-.preview-text .underline-text,
-.quick-preview-text .underline-text {
-    color: var(--SmartThemeUnderlineColor, rgb(188, 231, 207));
-    text-decoration: underline;
+/* 引號內的斜體與底線沿用引用文字顏色 */
+:is(.preview-text, .quick-preview-text) .dialogue-text :is(em, u) {
+    color: inherit;
 }
 
-.preview-text .preview-code-block,
-.quick-preview-text .preview-code-block {
-    display: block;
+:is(.preview-text, .quick-preview-text) u {
+    color: var(--SmartThemeUnderlineColor, rgb(188, 231, 207));
+}
+
+:is(.preview-text, .quick-preview-text) p {
+    margin: 0 0 8px 0;
+}
+
+:is(.preview-text, .quick-preview-text) p:last-child {
+    margin-bottom: 0;
+}
+
+:is(.preview-text, .quick-preview-text) pre {
     background-color: var(--bm-border-30);
     border: 1px solid var(--bm-border-50);
     border-radius: 6px;
     padding: 12px;
     margin: 8px 0;
-    overflow-x: auto;
     font-size: 0.9em;
     white-space: pre-wrap;
 }
 
-.preview-text .preview-code-block code,
-.quick-preview-text .preview-code-block code {
-    background: none !important;
-    padding: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    font-family: inherit;
-    display: block;
-    white-space: pre-wrap;
-}
-
-.preview-text .preview-inline-code,
-.quick-preview-text .preview-inline-code {
+:is(.preview-text, .quick-preview-text) :not(pre) > code {
     background-color: var(--bm-border-30);
     padding: 2px 6px;
     border-radius: 4px;
     font-size: 0.9em;
 }
 
-.preview-text .preview-details-wrapper,
-.quick-preview-text .preview-details-wrapper {
-    margin: 0;
-}
-
-.preview-text .preview-details-wrapper details,
-.quick-preview-text .preview-details-wrapper details {
-    background-color: var(--SmartThemeBlurTintColor);
+:is(.preview-text, .quick-preview-text) details {
     border: 1px solid var(--SmartThemeBorderColor);
     border-radius: 6px;
     padding: 8px 12px;
-    margin: 0;
 }
 
-.preview-text .preview-details-wrapper details summary,
-.quick-preview-text .preview-details-wrapper details summary {
+:is(.preview-text, .quick-preview-text) summary {
     cursor: pointer;
-    font-weight: 500;
-    padding: 0;
     user-select: none;
-    list-style: none;
 }
 
-.preview-text .preview-details-wrapper details summary::-webkit-details-marker,
-.quick-preview-text .preview-details-wrapper details summary::-webkit-details-marker {
-    display: none;
-}
-
-.preview-text .preview-details-wrapper details summary::before,
-.quick-preview-text .preview-details-wrapper details summary::before {
-    content: '▶ ';
-    font-size: 0.8em;
-    transition: transform 0.2s ease;
-    display: inline-block;
-}
-
-.preview-text .preview-details-wrapper details[open] summary::before,
-.quick-preview-text .preview-details-wrapper details[open] summary::before {
-    content: '▼ ';
-}
-
-.preview-text .preview-details-wrapper details[open] > *:not(summary),
-.quick-preview-text .preview-details-wrapper details[open] > *:not(summary) {
-    margin-top: 4px;
-    padding-top: 4px;
-    border-top: 1px solid var(--SmartThemeBorderColor);
-}
-
-.preview-text .preview-blockquote,
-.quick-preview-text .preview-blockquote {
+:is(.preview-text, .quick-preview-text) blockquote {
     border-left: 3px solid var(--SmartThemeQuoteColor);
     padding-left: 10px;
     background-color: rgba(0, 0, 0, 0.3);
     margin: 4px 0;
-    display: block;
 }
 
-.preview-text .preview-hr,
-.quick-preview-text .preview-hr {
+:is(.preview-text, .quick-preview-text) hr {
     border: none;
     border-top: 1px solid var(--SmartThemeBorderColor);
     margin: 12px 0;
 }
 
-.preview-text .preview-heading,
-.quick-preview-text .preview-heading {
+:is(.preview-text, .quick-preview-text) :is(h1, h2, h3, h4, h5, h6) {
     margin: 12px 0 8px 0;
-    font-weight: bold;
     line-height: 1.3;
-    display: block;
 }
 
-.preview-text .preview-h1,
-.quick-preview-text .preview-h1 {
+:is(.preview-text, .quick-preview-text) h1 {
     font-size: 1.4em;
-    border-bottom: 1px solid var(--SmartThemeBorderColor);
-    padding-bottom: 4px;
 }
 
-.preview-text .preview-h2,
-.quick-preview-text .preview-h2 {
+:is(.preview-text, .quick-preview-text) h2 {
     font-size: 1.3em;
 }
 
-.preview-text .preview-h3,
-.quick-preview-text .preview-h3 {
+:is(.preview-text, .quick-preview-text) h3 {
     font-size: 1.2em;
 }
 
-.preview-text .preview-h4,
-.preview-text .preview-h5,
-.preview-text .preview-h6,
-.quick-preview-text .preview-h4,
-.quick-preview-text .preview-h5,
-.quick-preview-text .preview-h6 {
+:is(.preview-text, .quick-preview-text) :is(h4, h5, h6) {
     font-size: 1.1em;
 }
 
-.preview-text .preview-list-item,
-.quick-preview-text .preview-list-item {
-    display: block;
-    margin-left: 10px;
-    padding-left: 5px;
+:is(.preview-text, .quick-preview-text) :is(ul, ol) {
+    margin: 4px 0;
+    padding-left: 24px;
 }
 
-.preview-text .preview-list-item.preview-list-ordered,
-.quick-preview-text .preview-list-item.preview-list-ordered {
-    margin-left: 5px;
+:is(.preview-text, .quick-preview-text) table {
+    border-collapse: collapse;
+    margin: 8px 0;
 }
 
+:is(.preview-text, .quick-preview-text) :is(th, td) {
+    border: 1px solid var(--SmartThemeBorderColor);
+    padding: 4px 8px;
+}
 
+:is(.preview-text, .quick-preview-text) img {
+    max-width: 100%;
+}
 
 /* ===== Popup 容器調整 ===== */
 /* 讓 popup-body 使用 flex 佈局填滿整個彈窗高度 */
@@ -1509,7 +1409,6 @@
     .bookmarks-quick-action .menu_button {
         flex: 1;
         justify-content: center;
-        padding: 8px 10px;
     }
 
     /* 手機版顯示按鈕文字 */
@@ -1599,12 +1498,6 @@
     }
 }
 
-/* ===== 動畫 ===== */
-@keyframes bookmark-pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.2); }
-    100% { transform: scale(1); }
-}
 /* ===== 標籤功能樣式 ===== */
 
 /* Header 按鈕群組 */
@@ -1615,40 +1508,12 @@
 }
 
 /* 標籤管理面板 */
-.bookmarks-tags-panel {
-    background: var(--SmartThemeBlurTintColor);
-    border-radius: 8px;
-    padding: 12px 15px;
-    margin-bottom: 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-}
-
 .tags-panel-section {
     margin-bottom: 15px;
 }
 
 .tags-panel-section:last-child {
     margin-bottom: 0;
-}
-
-.tags-panel-title {
-    font-weight: 600;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.9em;
-}
-
-.tags-panel-title i {
-    color: var(--bookmark-accent-color);
-}
-
-.tags-panel-title .filter-hint {
-    font-weight: normal;
-    font-size: 0.85em;
-    opacity: 0.6;
 }
 
 /* 標籤面板左右兩欄布局 */
@@ -1674,35 +1539,13 @@
 .tag-name-input {
     flex: 1;
     min-width: 80px;
-    padding: 6px 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.85em;
-    height: 32px;
-    box-sizing: border-box;
-}
-
-.tag-name-input::placeholder {
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.6;
 }
 
 .tag-manage-select {
     flex: 1;
     width: 100%;
     min-width: 80px;
-    padding: 6px 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.85em;
-    height: 32px;
-    box-sizing: border-box;
     cursor: pointer;
-    margin-top: 3px;
 }
 
 /* 圓形選色器通用樣式 */
@@ -1710,8 +1553,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: var(--bm-control-height);
+    height: var(--bm-control-height);
     border-radius: 50%;
     overflow: hidden;
     cursor: pointer;
@@ -1719,12 +1562,15 @@
     background: var(--SmartThemeBlurTintColor);
     flex-shrink: 0;
     position: relative;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease;
+}
+
+.bookmarks-settings-panel label.color-picker-round {
+    min-height: unset;
 }
 
 .color-picker-round:hover {
     border-color: var(--bookmark-accent-color);
-    transform: scale(1.05);
 }
 
 .color-picker-round input[type="color"] {
@@ -1737,87 +1583,11 @@
     background: transparent;
 }
 
-/* 標籤新增/刪除按鈕 */
-.tag-add-btn,
-.tags-section-manage .tag-delete-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 !important;
+/* 標籤編輯區域的圖示按鈕 */
+.bookmarks-panel .menu_button:is(.tag-add-btn, .tag-edit-btn, .tag-delete-btn) {
+    width: var(--bm-control-height);
+    padding: 0;
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    background: transparent;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 4px;
-}
-
-.tag-add-btn svg,
-.tags-section-manage .tag-delete-btn svg {
-    width: 14px;
-    height: 14px;
-}
-
-.tag-add-btn {
-    color: var(--bookmark-accent-color);
-    opacity: 0.8;
-}
-
-.tag-add-btn:hover {
-    opacity: 1;
-    background: var(--bm-accent-20);
-    border-color: var(--bookmark-accent-color);
-}
-
-.tags-section-manage .tag-delete-btn {
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.7;
-}
-
-.tags-section-manage .tag-delete-btn:hover {
-    opacity: 1;
-    color: #ff4444;
-    border-color: #ff4444;
-    background: rgba(255, 68, 68, 0.1);
-}
-
-/* 標籤編輯按鈕 */
-.tags-section-manage .tag-edit-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 !important;
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    background: transparent;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 4px;
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.7;
-}
-
-.tags-section-manage .tag-edit-btn svg {
-    width: 14px;
-    height: 14px;
-}
-
-.tags-section-manage .tag-edit-btn:hover {
-    opacity: 1;
-    color: var(--bookmark-accent-color);
-    border-color: var(--bookmark-accent-color);
-    background: var(--bm-accent-20);
-}
-
-.tags-section-manage .tag-edit-btn.editing {
-    opacity: 1;
-    color: #4CAF50;
-    border-color: #4CAF50;
-    background: rgba(76, 175, 80, 0.1);
-}
-
-.tags-section-manage .tag-edit-btn.editing:hover {
-    background: rgba(76, 175, 80, 0.2);
 }
 
 /* 標籤管理內容區域（包含 select 和編輯區域） */
@@ -1840,25 +1610,6 @@
 .tag-edit-name-input {
     flex: 1;
     min-width: 60px;
-    padding: 6px 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.85em;
-    height: 32px;
-    box-sizing: border-box;
-}
-
-.tag-edit-name-input::placeholder {
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.6;
-}
-
-.tag-edit-name-input:focus {
-    outline: none;
-    border-color: var(--bookmark-accent-color);
-    box-shadow: 0 0 5px var(--bm-accent-30);
 }
 
 /* 響應式：窄螢幕時調整編輯區域 */
@@ -1874,9 +1625,8 @@
 
 /* 標籤範圍提示 */
 .tags-scope-hint {
-    font-size: 0.8em;
-    opacity: 0.6;
-    color: var(--SmartThemeQuoteColor);
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
     padding: 6px 0 10px 0;
     border-bottom: 1px solid var(--SmartThemeBorderColor);
     margin-bottom: 10px;
@@ -1889,14 +1639,12 @@
 }
 
 .tags-section-filter .tags-panel-title {
-    display: flex;
-    align-items: center;
     gap: 5px;
 }
 
 .filter-hint {
-    font-size: 0.8em;
-    opacity: 0.6;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
     font-weight: normal;
 }
 
@@ -1912,12 +1660,15 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 5px 12px;
+    min-height: var(--bm-compact-height);
+    box-sizing: border-box;
+    padding: 2px 12px;
     background: var(--SmartThemeBorderColor);
-    border-radius: 15px;
+    color: var(--bm-text);
+    border-radius: var(--bm-radius-pill);
     cursor: pointer;
-    font-size: 0.85em;
-    transition: all 0.2s ease;
+    font-size: var(--bm-fs-body);
+    transition: border-color 0.2s ease;
     border: 2px solid transparent;
 }
 
@@ -1927,26 +1678,17 @@
     color: var(--tag-color);
 }
 
-.tag-filter-item:hover {
-    opacity: 0.8;
-    transform: scale(1.02);
+.tag-filter-item:not(.active):hover {
+    border-color: var(--bm-text-muted);
 }
 
 .tag-filter-item.active {
     border-color: var(--tag-color, var(--bookmark-accent-color));
-    box-shadow: 0 0 8px rgba(var(--tag-rgb, var(--bookmark-accent-rgb)), 0.4);
-    box-shadow: 0 0 8px color-mix(in srgb, var(--tag-color, var(--bookmark-accent-color)) 40%, transparent);
 }
 
 .tag-filter-item.tag-filter-all.active {
     border-color: var(--bookmark-accent-color);
-    box-shadow: 0 0 8px var(--bm-accent-40);
-}
-
-.tag-filter-item.tag-filter-all {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+    background: var(--bm-accent-20);
 }
 
 .tag-filter-item.tag-filter-all i,
@@ -1971,7 +1713,6 @@
 
     .tags-panel-title {
         margin-bottom: 5px;
-        font-size: 0.85em;
     }
 
     .tag-add-form,
@@ -1991,7 +1732,7 @@
         gap: 8px;
     }
 
-    .bookmarks-settings-panel .bookmark-reset-defaults-btn {
+    .bookmarks-settings-panel .menu_button.bookmark-reset-defaults-btn {
         margin-left: 0;
     }
 }
@@ -2003,11 +1744,6 @@
     align-items: flex-end;
     gap: 8px;
     flex-shrink: 0;
-}
-
-.bookmark-item-actions {
-    display: flex;
-    gap: 5px;
 }
 
 /* 書籤項目標籤區域 */
@@ -2034,8 +1770,8 @@
     background: rgba(var(--tag-rgb), 0.25);
     background: color-mix(in srgb, var(--tag-color) 25%, var(--SmartThemeBlurTintColor));
     color: var(--tag-color);
-    border-radius: 15px;
-    font-size: 0.85em;
+    border-radius: var(--bm-radius-pill);
+    font-size: var(--bm-fs-body);
     white-space: nowrap;
     border: 1px solid rgba(var(--tag-rgb), 0.4);
     border: 1px solid color-mix(in srgb, var(--tag-color) 40%, transparent);
@@ -2061,7 +1797,8 @@
 
 .bookmark-tag .tag-remove:hover {
     opacity: 1;
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--bm-danger-bg);
+    color: var(--bm-danger);
 }
 
 .bookmark-tag .tag-remove i {
@@ -2088,26 +1825,24 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 25px;
-    height: 25px;
+    width: 26px;
+    height: 26px;
     padding: 0;
-    background: var(--SmartThemeBorderColor);
-    border: 1px dashed var(--SmartThemeQuoteColor);
+    background: transparent;
+    border: 1px dashed var(--bm-text-muted);
     border-radius: 50%;
     cursor: pointer;
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.6;
+    color: var(--bm-text-muted);
     transition: all 0.2s ease;
     font-size: 1em;
     line-height: 1;
 }
 
 .bookmark-add-tag-btn:hover {
-    opacity: 1;
     border-style: solid;
     background: var(--bookmark-accent-color);
     border-color: var(--bookmark-accent-color);
-    color: white;
+    color: var(--bm-on-accent);
 }
 
 /* 添加標籤下拉選單 */
@@ -2118,13 +1853,12 @@
     margin-top: 5px;
     background: var(--SmartThemeBlurTintColor);
     border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 8px;
+    border-radius: var(--bm-radius-box);
     padding: 5px;
     min-width: 120px;
     max-height: 150px;
     overflow-y: auto;
     z-index: 1000;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     display: none;
 }
 
@@ -2136,10 +1870,11 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 10px;
-    border-radius: 4px;
+    min-height: var(--bm-compact-height);
+    padding: 2px 10px;
+    border-radius: var(--bm-radius-control);
     cursor: pointer;
-    font-size: 0.85em;
+    font-size: var(--bm-fs-body);
     transition: all 0.15s ease;
     color: var(--tag-color, #ffc107);
 }
@@ -2160,8 +1895,8 @@
 .add-tag-empty {
     padding: 10px;
     text-align: center;
-    font-size: 0.8em;
-    opacity: 0.6;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
 }
 
 /* ===== 自訂名稱功能 ===== */
@@ -2176,9 +1911,8 @@
 }
 
 .bookmark-custom-name {
-    font-size: 0.9em;
-    color: var(--SmartThemeEmColor);
-    opacity: 0.85;
+    font-size: var(--bm-fs-body);
+    color: var(--bm-text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2186,80 +1920,22 @@
 }
 
 .custom-name-placeholder {
-    opacity: 0.5;
+    color: var(--bm-text-muted);
     font-style: italic;
-}
-
-.bookmark-edit-name-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border: 1px solid var(--SmartThemeQuoteColor);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--SmartThemeQuoteColor);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    padding: 0;
-    flex-shrink: 0;
-}
-
-.bookmark-edit-name-btn:hover {
-    border-color: var(--bookmark-accent-color);
-    color: var(--bookmark-accent-color);
-}
-
-.bookmark-edit-name-btn svg {
-    width: 10px;
-    height: 10px;
 }
 
 .bookmark-name-input {
     display: none;
-    padding: 6px 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.85em;
-    height: 32px;
-    box-sizing: border-box;
     width: 120px;
     max-width: 150px;
 }
 
-.bookmark-name-input:focus {
-    outline: none;
-    border-color: var(--bookmark-accent-color);
-}
-
 .bookmark-confirm-name-btn {
     display: none;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border: 1px solid var(--SmartThemeQuoteColor);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--SmartThemeQuoteColor);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    padding: 0;
-    flex-shrink: 0;
 }
 
 .bookmark-confirm-name-btn:hover {
-    border-color: var(--bookmark-accent-color);
-    color: var(--bookmark-accent-color);
     background: var(--bm-accent-15);
-}
-
-.bookmark-confirm-name-btn svg {
-    width: 10px;
-    height: 10px;
 }
 
 .bookmark-custom-name-wrapper.editing .bookmark-custom-name,
@@ -2273,81 +1949,17 @@
 }
 
 /* ===== 搜索面板 ===== */
-.bookmarks-search-panel {
-    background: var(--SmartThemeBlurTintColor);
-    border-radius: 8px;
-    padding: 12px 15px;
-    margin-bottom: 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-}
-
 .search-panel-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
-}
-
-.search-panel-title {
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.9em;
-}
-
-.search-panel-title i {
-    color: var(--bookmark-accent-color);
 }
 
 .bookmark-search-input {
     width: 100%;
-    padding: 6px 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.85em;
-    height: 32px;
-    box-sizing: border-box;
-}
-
-.bookmark-search-input:focus {
-    outline: none;
-    border-color: var(--bookmark-accent-color);
-}
-
-.bookmark-search-input::placeholder {
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.6;
-}
-
-.bookmark-search-clear-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border: 1px solid var(--SmartThemeQuoteColor);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--SmartThemeQuoteColor);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    padding: 0;
-    flex-shrink: 0;
 }
 
 /* ===== 書籤 Regex 面板 ===== */
-.bookmarks-regex-panel {
-    background: var(--SmartThemeBlurTintColor);
-    border-radius: 8px;
-    padding: 12px 15px;
-    margin-bottom: 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-}
-
 .regex-panel-header {
     display: flex;
     align-items: center;
@@ -2355,39 +1967,26 @@
     gap: 8px;
 }
 
-.regex-panel-title {
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.9em;
-}
-
-.regex-panel-title i {
-    color: var(--bookmark-accent-color);
-}
-
 .regex-panel-hint {
-    margin: 8px 0;
-    color: var(--SmartThemeQuoteColor);
-    font-size: 0.8em;
+    margin: 0 0 8px;
+    color: var(--bm-text-muted);
+    font-size: var(--bm-fs-note);
 }
 
-.bookmark-regex-add-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
-    font-size: 0.85em;
+.bookmark-regex-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin-bottom: 8px;
 }
 
-.bookmark-regex-html-toggle {
+.bookmark-regex-toggle {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 8px;
-    font-size: 0.85em;
+    min-height: var(--bm-control-height);
+    font-size: var(--bm-fs-body);
+    cursor: pointer;
 }
 
 .bookmark-regex-rules {
@@ -2410,13 +2009,14 @@
     max-width: 100%;
     align-items: center;
     gap: 6px;
-    padding: 5px 9px;
+    min-height: var(--bm-compact-height);
+    padding: 0 10px;
     border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 999px;
-    background: var(--bm-accent-tint-15);
-    color: var(--SmartThemeBodyColor);
+    border-radius: var(--bm-radius-pill);
+    background: var(--SmartThemeBorderColor);
+    color: var(--bm-text);
     cursor: pointer;
-    font-size: 0.82em;
+    font-size: var(--bm-fs-body);
 }
 
 .bookmark-regex-chip:hover {
@@ -2429,17 +2029,14 @@
     white-space: nowrap;
 }
 
-.bookmark-regex-delete-btn {
-    width: 26px;
-    min-width: 26px;
-    height: 26px;
+.bookmarks-panel .menu_button.bookmark-regex-delete-btn {
+    width: var(--bm-compact-height);
     padding: 0;
-    align-items: center;
 }
 
 .bookmark-regex-empty {
-    color: var(--SmartThemeQuoteColor);
-    font-size: 0.85em;
+    color: var(--bm-text-muted);
+    font-size: var(--bm-fs-note);
 }
 
 .bookmark-regex-editor {
@@ -2452,7 +2049,8 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 0.9em;
+    font-size: var(--bm-fs-body);
+    color: var(--bm-text);
 }
 
 .bookmark-regex-editor input,
@@ -2462,82 +2060,60 @@
     box-sizing: border-box;
     padding: 6px 10px;
     border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
+    border-radius: var(--bm-radius-control);
     background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.85em;
+    color: var(--bm-text);
+    font-size: var(--bm-fs-body);
     font-family: monospace;
     resize: vertical;
 }
 
-.bookmark-regex-editor input:focus,
-.bookmark-regex-editor textarea:focus {
-    outline: none;
-    border-color: var(--bookmark-accent-color);
+.bookmark-regex-editor input {
+    min-height: var(--bm-control-height);
 }
 
-.bookmark-search-clear-btn:hover {
-    border-color: var(--bookmark-accent-color);
-    color: var(--bookmark-accent-color);
+/* ===== 彈窗內的說明文字 ===== */
+.bookmark-loading {
+    padding: 20px;
+    text-align: center;
 }
 
-.bookmark-search-clear-btn svg {
-    width: 10px;
-    height: 10px;
+.bookmark-loading small {
+    display: block;
+    margin-top: 8px;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
+    opacity: 1;
+}
+
+.bookmark-restore-prompt {
+    margin-bottom: 12px;
+    font-size: var(--bm-fs-body);
+}
+
+.bookmark-restore-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: var(--bm-fs-section);
+    font-weight: 600;
+}
+
+.bookmark-restore-select {
+    width: 100%;
 }
 
 /* ===== 書籤暫存箱 ===== */
-.bookmarks-cache-panel {
-    background: var(--SmartThemeBlurTintColor);
-    border-radius: 8px;
-    padding: 12px 15px;
-    margin-bottom: 10px;
-    border: 1px solid var(--SmartThemeBorderColor);
-}
-
 .cache-panel-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
-}
-
-.cache-panel-title {
-    font-weight: 600;
-    display: flex;
-    align-items: center;
     gap: 8px;
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.9em;
-}
-
-.cache-panel-title svg {
-    color: var(--bookmark-accent-color);
-    flex-shrink: 0;
 }
 
 .cache-panel-hint {
     font-weight: normal;
-    font-size: 0.8em;
-    color: var(--SmartThemeQuoteColor);
-    opacity: 0.6;
-}
-
-.cache-clear-all-btn {
-    padding: 4px 10px !important;
-    height: 28px !important;
-    font-size: 0.8em !important;
-    display: flex !important;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    color: var(--SmartThemeQuoteColor) !important;
-    border-color: var(--SmartThemeQuoteColor) !important;
-}
-
-.cache-clear-all-btn:hover {
-    color: #e74c3c !important;
-    border-color: #e74c3c !important;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
 }
 
 .cache-clear-all-btn svg {
@@ -2554,9 +2130,8 @@
 .cache-empty {
     text-align: center;
     padding: 20px;
-    color: var(--SmartThemeQuoteColor);
-    font-size: 0.85em;
-    opacity: 0.7;
+    color: var(--bm-text-muted);
+    font-size: var(--bm-fs-note);
 }
 
 .cache-entry {
@@ -2566,13 +2141,14 @@
     gap: 10px;
     padding: 6px 10px;
     border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--bm-tint-60);
-    transition: border-color 0.15s ease;
+    border-radius: var(--bm-radius-box);
+    background: var(--SmartThemeBlurTintColor);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .cache-entry:hover {
     border-color: var(--bookmark-accent-color);
+    background: var(--bm-em-30);
 }
 
 .cache-entry-info {
@@ -2581,39 +2157,32 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.82em;
+    color: var(--bm-text);
+    font-size: var(--bm-fs-body);
 }
 
 .cache-entry-character {
     font-weight: 600;
-    color: var(--SmartThemeBodyColor);
     display: flex;
     align-items: center;
     gap: 4px;
     white-space: nowrap;
 }
 
-.cache-entry-character i {
-    color: var(--bookmark-accent-color);
-    font-size: 0.85em;
-}
-
 .cache-entry-count {
     display: flex;
     align-items: center;
     gap: 3px;
-    color: var(--bookmark-accent-color);
-    font-weight: 600;
     white-space: nowrap;
 }
 
 .cache-entry-count svg {
     width: 0.85em;
     height: 0.85em;
+    color: var(--bookmark-accent-color);
 }
 
 .cache-entry-origin {
-    color: var(--SmartThemeBodyColor);
     display: flex;
     align-items: center;
     gap: 3px;
@@ -2625,27 +2194,27 @@
 }
 
 .cache-entry-origin i {
-    color: var(--SmartThemeQuoteColor);
-    font-size: 0.85em;
+    flex-shrink: 0;
+}
+
+.cache-entry-reason,
+.cache-entry-time {
+    color: var(--bm-text-muted);
+    font-size: var(--bm-fs-note);
+    white-space: nowrap;
     flex-shrink: 0;
 }
 
 .cache-entry-reason {
-    color: var(--SmartThemeQuoteColor);
     padding: 1px 6px;
     border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 4px;
-    white-space: nowrap;
-    flex-shrink: 0;
+    border-radius: var(--bm-radius-pill);
 }
 
 .cache-entry-time {
-    color: var(--SmartThemeQuoteColor);
     display: flex;
     align-items: center;
     gap: 3px;
-    white-space: nowrap;
-    flex-shrink: 0;
 }
 
 .cache-entry-actions {
@@ -2655,82 +2224,17 @@
     flex-shrink: 0;
 }
 
-.cache-restore-btn {
-    padding: 0 8px !important;
-    height: 26px !important;
-    font-size: 0.78em !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box !important;
-    color: var(--bookmark-accent-color) !important;
-    border-color: var(--bookmark-accent-color) !important;
-}
-
-.cache-restore-btn i,
-.cache-restore-btn svg {
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.cache-restore-btn:hover {
-    background: var(--bookmark-accent-color) !important;
-    color: var(--SmartThemeBlurTintColor) !important;
-}
-
-.cache-delete-btn {
-    padding: 0 6px !important;
-    height: 26px !important;
-    font-size: 0.78em !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box !important;
-    color: var(--SmartThemeQuoteColor) !important;
-    border-color: var(--SmartThemeBorderColor) !important;
-}
-
-.cache-delete-btn i,
-.cache-delete-btn svg {
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.cache-delete-btn:hover {
-    color: #e74c3c !important;
-    border-color: #e74c3c !important;
-}
-
 /* ===== 標籤範圍選擇器 ===== */
 .tag-scope-select,
 .tag-manage-scope-select {
-    padding: 6px 8px;
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 6px;
-    background: var(--SmartThemeBlurTintColor);
-    color: var(--SmartThemeBodyColor);
-    font-size: 0.8em;
-    height: 32px;
-    box-sizing: border-box;
     cursor: pointer;
     min-width: 70px;
-    margin-top: 3px;
-}
-
-.tag-scope-select:focus,
-.tag-manage-scope-select:focus {
-    outline: none;
-    border-color: var(--bookmark-accent-color);
 }
 
 /* 標籤範圍徽章 */
 .tag-scope-badge {
-    font-size: 0.75em;
-    opacity: 0.7;
+    font-size: var(--bm-fs-note);
+    color: var(--bm-text-muted);
     margin-left: 2px;
 }
 
@@ -2748,7 +2252,6 @@
     .tag-scope-select,
     .tag-manage-scope-select {
         min-width: 60px;
-        font-size: 0.75em;
     }
 
     .cache-entry {
@@ -2767,6 +2270,51 @@
     }
 }
 
+/* ===== 觸控裝置：小圖示外觀不變，點擊區擴大為 44px ===== */
+@media (pointer: coarse) {
+    :is(.bookmark-edit-name-btn, .bookmark-confirm-name-btn, .bookmark-search-clear-btn, .bookmark-add-tag-btn, .tab-close, .tag-remove) {
+        position: relative;
+    }
+
+    :is(.bookmark-edit-name-btn, .bookmark-confirm-name-btn, .bookmark-search-clear-btn, .bookmark-add-tag-btn, .tab-close, .tag-remove)::after {
+        content: '';
+        position: absolute;
+        inset: -9px;
+    }
+
+    :is(.tab-close, .tag-remove)::after {
+        inset: -13px;
+    }
+
+    /* 拉開間距，避免相鄰的點擊區重疊 */
+    .bookmark-item-right {
+        gap: 18px;
+    }
+
+    .bookmark-item-tags-area,
+    .bookmark-item .bookmark-tags-container {
+        gap: 18px;
+    }
+
+    .bookmark-item-header {
+        row-gap: 12px;
+    }
+
+    .bookmark-custom-name-wrapper {
+        gap: 10px;
+        overflow: visible;
+    }
+
+    .bookmarks-tabs-scrollable {
+        padding-right: 54px;
+    }
+
+    .bookmarks-header-buttons {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+}
+
 /* iOS Safari 在輸入框字級小於 16px 時會自動放大頁面 */
 @supports (-webkit-touch-callout: none) {
     .bookmarks-quick-action input,
@@ -2780,7 +2328,8 @@
     .tag-scope-select,
     .tag-manage-scope-select,
     .bookmark-regex-editor input,
-    .bookmark-regex-editor textarea {
+    .bookmark-regex-editor textarea,
+    .bookmark-restore-select {
         font-size: 16px;
     }
 }

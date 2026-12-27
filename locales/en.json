@@ -1,6 +1,5 @@
 {
     "extensionName": "Bookmarks",
-    "extensionDesc": "Mark bookmarks on chat messages, preview and jump to bookmarked messages, support browsing bookmarks across chat windows for the same character.",
 
     "iconName_star": "Star",
     "iconName_heart": "Heart",
@@ -18,7 +17,6 @@
     "toast_unableToPreview": "Unable to get message preview",
     "toast_loadingMoreMessages": "Loading more messages...",
     "toast_messageNotFound": "Message not found, ID may be invalid",
-    "toast_messageNotFoundSimple": "Message not found",
     "toast_jumpComplete": "Jump complete",
     "toast_jumpFailed": "Jump failed: ",
     "toast_jumpWarning": "Jumping, please wait and do not operate until this notification disappears. Large message counts may take longer.",
@@ -31,12 +29,11 @@
     "toast_provideValidNumber": "Please provide a valid message number",
     "toast_checkingBookmarks": "Checking bookmarks...",
     "toast_checkingBookmarksHint": "More chat windows means slower search, please wait...",
-    "toast_bookmarkAutoRemoved": "Invalid bookmarks have been automatically removed",
 
     "toast_tag": "Tag",
     "toast_tagEnterName": "Please enter a tag name",
     "toast_tagAdded": "Added tag \"{0}\"",
-    "toast_tagSelectFirst": "Please select a tag to delete first",
+    "toast_tagSelectFirst": "No tag selected.",
     "toast_tagDeleted": "Deleted tag \"{0}\"",
     "toast_tagUpdated": "Updated tag \"{0}\"",
 
@@ -80,7 +77,6 @@
     "btn_confirm": "Confirm",
     "btn_clearSearch": "Clear search",
     "btn_removeRegex": "Remove this rule",
-    "btn_editRegex": "Edit this rule",
     "btn_save": "Save",
 
     "btn_cache": "Bookmark Cache",
@@ -92,13 +88,11 @@
     "panel_group": "Group",
     "panel_currentChat": "Current Chat",
     "panel_messagePreview": "Message Preview",
-    "panel_jumpToMessage": "Jump to this message",
 
     "panel_quickActionTitle": "Quick Message Actions",
     "panel_messageNumber": "Message #",
     "panel_enterMessageNumber": "Enter message number",
 
-    "panel_tagsTitle": "Tag Management",
     "panel_tagAdd": "Add Tag",
     "panel_tagManage": "Manage Tags",
     "panel_tagEnterNew": "Enter new tag",
@@ -122,6 +116,11 @@
     "panel_regexHint": "Rules are applied in order to bookmark display text only and never modify chat files.",
     "panel_regexAdd": "Add Regex rule",
     "panel_regexRenderHtml": "Render the result as HTML",
+    "panel_colorQuotes": "Color quoted text",
+    "panel_branchTitle": "Keep bookmarks",
+    "panel_branchMessage": "This chat was branched from \"{0}\". Keep the {1} bookmarks made before the branch point? Bookmarks you don't keep go to the Bookmark Cache.",
+    "btn_inherit": "Keep",
+    "btn_noInherit": "Don't keep",
     "panel_regexName": "Rule name (optional)",
     "panel_regexPattern": "Find Regex",
     "panel_regexReplacement": "Replacement",

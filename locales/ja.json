@@ -1,6 +1,5 @@
 {
     "extensionName": "ブックマーク",
-    "extensionDesc": "チャットメッセージにブックマークを付けて、プレビューやジャンプができます。同じキャラクターの全チャットウィンドウのブックマークを閲覧できます。",
 
     "iconName_star": "スター",
     "iconName_heart": "ハート",
@@ -18,7 +17,6 @@
     "toast_unableToPreview": "メッセージのプレビューを取得できません",
     "toast_loadingMoreMessages": "メッセージを読み込み中...",
     "toast_messageNotFound": "メッセージが見つかりません。IDが無効な可能性があります",
-    "toast_messageNotFoundSimple": "メッセージが見つかりません",
     "toast_jumpComplete": "ジャンプ完了",
     "toast_jumpFailed": "ジャンプ失敗: ",
     "toast_jumpWarning": "ジャンプ中です。この通知が消えるまで操作しないでください。メッセージ量が多い場合は時間がかかります。",
@@ -31,12 +29,11 @@
     "toast_provideValidNumber": "有効なメッセージ番号を指定してください",
     "toast_checkingBookmarks": "ブックマークを確認中...",
     "toast_checkingBookmarksHint": "チャットウィンドウが多いほど検索が遅くなります。お待ちください...",
-    "toast_bookmarkAutoRemoved": "無効なブックマークが自動的に削除されました",
 
     "toast_tag": "タグ",
     "toast_tagEnterName": "タグ名を入力してください",
     "toast_tagAdded": "タグ「{0}」を追加しました",
-    "toast_tagSelectFirst": "削除するタグを先に選択してください",
+    "toast_tagSelectFirst": "タグが選択されていません",
     "toast_tagDeleted": "タグ「{0}」を削除しました",
     "toast_tagUpdated": "タグ「{0}」を更新しました",
 
@@ -80,7 +77,6 @@
     "btn_confirm": "確認",
     "btn_clearSearch": "検索をクリア",
     "btn_removeRegex": "このルールを削除",
-    "btn_editRegex": "このルールを編集",
     "btn_save": "保存",
 
     "btn_cache": "ブックマークキャッシュ",
@@ -92,13 +88,11 @@
     "panel_group": "グループ",
     "panel_currentChat": "現在のチャット",
     "panel_messagePreview": "メッセージプレビュー",
-    "panel_jumpToMessage": "このメッセージにジャンプ",
 
     "panel_quickActionTitle": "クイックメッセージ操作",
     "panel_messageNumber": "メッセージ番号",
     "panel_enterMessageNumber": "メッセージ番号を入力",
 
-    "panel_tagsTitle": "タグ管理",
     "panel_tagAdd": "タグ追加",
     "panel_tagManage": "タグ管理",
     "panel_tagEnterNew": "新しいタグを入力",
@@ -122,6 +116,11 @@
     "panel_regexHint": "ルールはブックマークの表示内容にのみ順番に適用され、チャットファイルは変更されません。",
     "panel_regexAdd": "Regex ルールを追加",
     "panel_regexRenderHtml": "処理結果を HTML として表示",
+    "panel_colorQuotes": "引用文を着色",
+    "panel_branchTitle": "ブックマークの引き継ぎ",
+    "panel_branchMessage": "このチャットは「{0}」から分岐しました。分岐点までの {1} 個のブックマークを引き継ぎますか？引き継がないものはブックマークキャッシュに移ります。",
+    "btn_inherit": "引き継ぐ",
+    "btn_noInherit": "引き継がない",
     "panel_regexName": "ルール名（任意）",
     "panel_regexPattern": "検索 Regex",
     "panel_regexReplacement": "置換内容",

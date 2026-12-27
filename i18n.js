@@ -3,88 +3,37 @@
  * 國際化模組，支援多語言
  */
 
-// 支援的語言列表
-const SUPPORTED_LANGUAGES = ['en', 'zh-tw', 'ja'];
 const DEFAULT_LANGUAGE = 'en';
 
-// 語言資料快取
-let localeData = null;
-let currentLocale = null;
+let localeData = {};
 
 /**
- * 取得當前語言設定
+ * 依序以 SillyTavern 的語言設定、瀏覽器語言判斷要載入的語系
  * @returns {string} 語言代碼
  */
 function detectLanguage() {
-    // 優先使用 SillyTavern 的語言設定
-    const storedLang = localStorage.getItem('language');
-    if (storedLang) {
-        const lang = storedLang.toLowerCase();
-        // 嘗試匹配支援的語言
-        if (SUPPORTED_LANGUAGES.includes(lang)) {
-            return lang;
-        }
-        // 嘗試匹配語言前綴 (例如 zh-hant -> zh-tw)
-        if (lang.startsWith('zh-hant') || lang.startsWith('zh-tw')) {
-            return 'zh-tw';
-        }
-        if (lang.startsWith('zh')) {
-            return 'zh-tw'; // 繁體中文優先
-        }
-        if (lang.startsWith('ja')) {
-            return 'ja';
-        }
+    for (const source of [localStorage.getItem('language'), navigator.language]) {
+        const lang = String(source || '').toLowerCase();
+        if (lang.startsWith('zh')) return 'zh-tw';
+        if (lang.startsWith('ja')) return 'ja';
+        if (lang === DEFAULT_LANGUAGE) return DEFAULT_LANGUAGE;
     }
-    
-    // 使用瀏覽器語言設定
-    const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-    if (SUPPORTED_LANGUAGES.includes(browserLang)) {
-        return browserLang;
-    }
-    if (browserLang.startsWith('zh-hant') || browserLang.startsWith('zh-tw')) {
-        return 'zh-tw';
-    }
-    if (browserLang.startsWith('zh')) {
-        return 'zh-tw';
-    }
-    if (browserLang.startsWith('ja')) {
-        return 'ja';
-    }
-    
     return DEFAULT_LANGUAGE;
 }
 
 /**
- * 載入語言檔案
+ * 載入語言檔案，失敗時改用英文
  * @param {string} extensionPath - 擴充功能路徑
  */
 export async function loadLocale(extensionPath) {
-    currentLocale = detectLanguage();
-    
-    try {
-        const response = await fetch(`${extensionPath}/locales/${currentLocale}.json`);
-        if (response.ok) {
+    for (const locale of new Set([detectLanguage(), DEFAULT_LANGUAGE])) {
+        try {
+            const response = await fetch(`${extensionPath}/locales/${locale}.json`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             localeData = await response.json();
-            console.log(`Chat Bookmarks: Loaded locale "${currentLocale}"`);
-        } else {
-            throw new Error(`Failed to load locale file: ${response.status}`);
-        }
-    } catch (error) {
-        console.warn(`Chat Bookmarks: Failed to load locale "${currentLocale}", falling back to English`, error);
-        // 嘗試載入英文作為備用
-        if (currentLocale !== DEFAULT_LANGUAGE) {
-            try {
-                const fallbackResponse = await fetch(`${extensionPath}/locales/${DEFAULT_LANGUAGE}.json`);
-                if (fallbackResponse.ok) {
-                    localeData = await fallbackResponse.json();
-                    currentLocale = DEFAULT_LANGUAGE;
-                }
-            } catch (fallbackError) {
-                console.error('Chat Bookmarks: Failed to load fallback locale', fallbackError);
-                localeData = {};
-            }
-        } else {
-            localeData = {};
+            return;
+        } catch (error) {
+            console.warn(`Chat Bookmarks: Failed to load locale "${locale}"`, error);
         }
     }
 }
@@ -96,30 +45,5 @@ export async function loadLocale(extensionPath) {
  * @returns {string} 翻譯後的文字
  */
 export function t(key, ...args) {
-    let text = localeData?.[key] || key;
-    
-    // 替換佔位符 {0}, {1}, ...
-    if (args.length > 0) {
-        args.forEach((arg, index) => {
-            text = text.replace(new RegExp(`\\{${index}\\}`, 'g'), arg);
-        });
-    }
-    
-    return text;
-}
-
-/**
- * 取得當前語言代碼
- * @returns {string} 語言代碼
- */
-export function getCurrentLocale() {
-    return currentLocale || DEFAULT_LANGUAGE;
-}
-
-/**
- * 檢查是否已載入語言資料
- * @returns {boolean}
- */
-export function isLocaleLoaded() {
-    return localeData !== null;
+    return args.reduce((text, arg, index) => text.replaceAll(`{${index}}`, () => arg), localeData[key] || key);
 }
